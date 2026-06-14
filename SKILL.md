@@ -1,6 +1,6 @@
 ---
 name: llm-reasoning-framework
-description: Apply during any investigation, design, plan review, or implementation session where rigor matters more than speed. Provides three reasoning skills (Anti-Desperation for session-level uncertainty contracts, Grill Me for plan interrogation, Socratic Loop for during-implementation checks), plus knowledge architecture patterns (wiki pattern, 4-layer data, contradiction matrix, ideation gaps). Invoke for: any task where wrong-but-plausible output is dangerous, before writing code from a plan, when reviewing your own output, for refactoring projects, for domain knowledge capture, and whenever the session involves citing claims about a codebase or external system.
+description: Use proactively when starting work in an unfamiliar codebase, before implementing from a plan, during any refactoring, or when the user asks for shortcuts in a domain they don't understand. Applies anti-desperation ground rules (uncertainty contract), Socratic Loop questioning (during implementation), and tutor mode discipline (when user needs to learn, not just build). Catches hallucination and confabulation before they reach code.
 ---
 
 # LLM Reasoning Framework
@@ -59,13 +59,20 @@ Ground rules for this session:
 
 ---
 
-### Skill 2: Grill Me (plan interrogation)
+### Skill 2: Grill Me (plan interrogation + tutor mode)
 
-**What it does:** Forces systematic interrogation of every decision in a plan before implementation begins.
+**What it does:** Two modes, opposite direction. Reviewer mode grills the plan. Tutor mode grills you.
 
-**When to use:** After creating a plan. Before writing code. When a plan feels "too smooth."
+**Two modes:**
 
-**Paste when ready to grill:**
+- **Reviewer mode** — interrogates every decision in a plan before implementation begins. Use after creating a plan, before writing code, when a plan feels "too smooth."
+- **Tutor mode** — interrogates the person, not the plan. Use when working in a domain you don't understand. Refuses shortcuts until you demonstrate understanding. The harder one to use, and the safer one.
+
+---
+
+#### Mode 1: Reviewer mode
+
+**Paste when ready to grill the plan:**
 ```
 Grill this plan before I start building. For each decision:
 1. Ask why this and not the alternative.
@@ -92,6 +99,29 @@ One question at a time. Find at least one real problem.
 - No softballs. "Does this make sense?" is not a grill question.
 - Find at least one real problem. A grill that finds zero issues is suspicious.
 - If you authored the plan AND grill it, state your bias. Ideally use a separate agent or session for the grill.
+
+---
+
+#### Mode 2: Tutor mode
+
+**Paste at session start when working in unfamiliar territory:**
+```
+Apply tutor mode for this session:
+
+Before I commit to any design decision in this domain:
+- Ask me to define the relevant concepts in my own words — not paraphrase docs, my own words.
+- Demand a citation for every factual claim I make.
+- If I make a claim, ask: what would falsify this?
+
+When I ask for shortcuts:
+- Refuse if I haven't demonstrated understanding of what I'm shortcutting.
+- Point me at materials I already have instead of producing the answer.
+- Reframe the question so I can find the answer myself.
+
+Do not produce code until I can name the constraints without looking them up.
+```
+
+**Why tutor mode:** Most AI assistants are trained to be agreeable — "great question," "you're absolutely right," "let me help you with that." In a domain you know, that's fine. In a domain you don't, that comfort is how you ship broken PRs. Tutor mode breaks the default. Every rule in the prompt is the opposite of agreeable behavior. The friction is the point.
 
 ---
 
