@@ -64,4 +64,6 @@ Slides: [`cc-daniel-15.06.2026.pdf`](cc-daniel-15.06.2026.pdf)
 
 ---
 
+> **Disclaimer:** AI moves fast. This is a personal snapshot of what worked for me at a specific point in time — it's probably not fully accurate today, and some of it will age badly. Treat it as a starting point, not a reference.
+
 MIT License · Daniel Aniszkiewicz
